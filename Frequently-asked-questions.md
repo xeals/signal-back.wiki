@@ -11,3 +11,7 @@ The solution is to either specify the output file with the `-o` flag, or use the
 ```
 .\signal-back_windows_amd64.exe format -f XML .\signal.backup | out-file "backup.xml" -encoding oem
 ```
+
+### Why is my decrypted XML backup larger than the encrypted one?
+
+In simple terms, the XML version contains a lot of labels for the backup data that the encrypted one doesn't. Since these labels have to be applied on every single SMS/MMS, the extra space those labels take up add up. The encrypted version doesn't have these labels and just trusts that the app reading it knows how the data fits. There is no way around this.
